@@ -42,6 +42,13 @@ https://docs.google.com/spreadsheets/d/1bo6MEyI9WHOUDB5q21C4e9LLOmTX-fih-JIJPEGJ
 ### להריץ את זה באופן אוטומטי בגיטהאב
    - הסקריפט רץ כל שעה דרך GitHub Actions 
    - אם אתם רוצים להפעיל אותו ידנית, אפשר לעשות את זה דרך הממשק .
+   - אחרי Fork, GitHub מכבה את ה-workflows. כדי להפעיל אותם:
+     1. בלשונית **Actions** תלחצו על **I understand my workflows, go ahead and enable them**.
+     2. ב-`.github/workflows/cron.yml` תמחקו את השורה `cname: stonks.jossef.com` (זה הדומיין של המקור). אפשר להחליף בדומיין שלכם, אבל אז צריך גם להגדיר רשומת CNAME ב-DNS.
+     3. ב-**Settings → Actions → General → Workflow permissions** תבחרו **Read and write permissions** (בלי זה שלב ה-Deploy נכשל).
+     4. ב-**Actions → cron** תלחצו **Run workflow** להרצה ראשונה. הריצה יוצרת את הענף `gh-pages`.
+     5. ב-**Settings → Pages** תגדירו Source: ענף `gh-pages`, תיקייה `/ (root)`.
+   - אחרי זה האתר זמין ב-`https://<username>.github.io/stonks/`.
 
 ![image](https://github.com/user-attachments/assets/f533be7a-c72e-4958-9601-abef1a425973)
 
