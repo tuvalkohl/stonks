@@ -90,6 +90,7 @@ def main():
                         if request.response:
                             if request.url.startswith('https://api.tase.co.il/api/company/securitydata'):
                                 response = get_issa_rest_api_response(request)
+                                logging.info(f'attempt {attempt}: securitydata LastRate={response.get("LastRate")!r} TradeDate={response.get("TradeDate")!r}')
                                 symbol_price = response['LastRate'] / 100  # ILA -> ILS
                                 symbol_price_date = response['TradeDate']
                                 symbol_price_date = datetime.datetime.strptime(symbol_price_date, "%d/%m/%Y").strftime('%Y-%m-%d')
