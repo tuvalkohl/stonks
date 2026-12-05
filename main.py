@@ -36,6 +36,7 @@ def get_latest_user_agent(operating_system='windows', browser='chrome'):
 
 def main():
     logging.info(f"reading symbols *.json files in {SYMBOLS_DIR} ...")
+    failures = []
     for symbol_track_file_path in glob.glob(os.path.join(SYMBOLS_DIR, '*.json'), recursive=True):
         logging.info(f"processing {symbol_track_file_path} ...")
 
@@ -123,7 +124,10 @@ def main():
 
         except Exception as e:
             logging.exception(f'Failed to process {symbol_track_file_path}')
-            raise
+            failures.append(f'{symbol_track_file_path}: {e!r}')
+
+    if failures:
+        raise Exception(f'Failed to process {len(failures)} symbol(s):\n' + '\n'.join(failures))
 
 
 def get_issa_rest_api_response(request):
